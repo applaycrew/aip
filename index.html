@@ -1558,30 +1558,30 @@
 			"explanation": "<b>[키워드]</b> Amazon Bedrock Agents tracing (reasoning & audit trail)/Amazon Bedrock Knowledge Bases (managed RAG & citations)/API Gateway + Lambda + CloudFront (10,000 concurrent users & <2s latency)/Least operational overhead<br><br><b>[정답 A]</b><br>관리형 RAG 및 에이전트 추적 기능과 서버리스·엣지 아키텍처를 결합하여 **최소한의 운영 오버헤드**로 투명성, 감사 추적, 고동시성 및 저지연 요구 사항을 충족하는 가장 적합한 솔루션입니다:<br>1. <b>투명한 추론 및 출처 인용 (Bedrock Agents Tracing + Knowledge Bases):</b> **Amazon Bedrock 에이전트 추적(tracing)**을 활성화하면 에이전트의 추론 단계와 실행 흐름을 기록할 수 있으며, 완전 관리형 **Amazon Bedrock 지식 기반(Knowledge Bases)**과 구조화된 프롬프트를 함께 사용하면 데이터 소스 기반 RAG 검색과 출처 인용을 별도 인프라 구축 없이 구현할 수 있습니다.<br>2. <b>확장성 및 저지연 응답 (API Gateway + Lambda + CloudFront):</b> **Amazon API Gateway**, **AWS Lambda**, **Amazon CloudFront** 및 다중 AZ 구성은 10,000명의 동시 사용자 트래픽을 자동 확장 처리하고 2초 이내의 응답 성능을 지원합니다.<br><br><b>[오답 분석]</b><br>B: **사용자 지정 RAG 파이프라인(custom RAG pipeline)**과 OpenSearch Service를 직접 통합·관리해야 하므로 관리형 Knowledge Bases를 쓰는 A에 비해 운영 오버헤드가 큽니다. 또한 AWS CloudTrail은 API 호출 관리/데이터 이벤트를 기록하는 용도로, 모델 응답과 추론 단계 전반의 포괄적 감사 추적을 대체하기에는 한계가 있습니다.<br>C: 프롬프트를 백엔드 코드에 직접 하드코딩하면 관리와 버전 제어가 어렵고, RAG 검색 및 에이전트 추론 추적 기능이 빠져 있으며, RDS에 모든 상호 작용을 저장·운영하는 방식은 대규모 동시성 및 관리 부담 측면에서 불리합니다.<br>D: S3 + Glue + Athena 기반의 주기적 배치 보고서 구조는 실시간 2초 이내 응답이나 동시 10,000명 사용자 서빙 아키텍처를 제공하지 못합니다."
 		},
         {
-            id: 94,
-            question: "한 금융 서비스 회사가 투자 자문가가 투자 데이터를 신속하게 검색할 수 있도록 돕는 AI 기반 검색 도우미 애플리케이션을 개발하 고 있습니다. 이 애플리케이션은 AWS Lambda 함수로 실행됩니다. 회사는 Amazon Bedrock을 사용하여 애플리케이션을 개 발하고 있으며, 데이터 소스로 Amazon OpenSearch Serverless를 사용하는 Amazon Bedrock 지식 기반을 활용하고 있 습니다. 애플리케이션 에이전트는 특정 패턴과 일치하는 컬렉션 및 인덱스에 액세스 권한을 자동으로 할당하여 대규모 컬렉션을 관리해야 합니다. 회사는 Amazon Bedrock 도구를 사용하여 지식 기반을 테스트하고 있습니다. 지식 기반 동기화 프로세스는 성공적으로 완료되었지만, 테스트 결과 BedrockAgentRuntime API에서 400 Bad Authorization 오류가 발생하고 OpenSearch Serverless에 액세스하려고 할 때 403 Forbidden 오류가 발생합니다. 회사는 이러한 권한 문제를 해결해야 합 니다. 다음 두 가지 해결책 중 어떤 조합이 이 요구 사항을 충족합니까? (두 가지를 선택하십시오.)",
-            options: [
-                { id: "A", text: "Lambda 함수 실행 역할에 bedrock: InvokeAgent 권한을 포함하도록 업데이트합니다. Lambda 실행 역할에 aoss: APIAccessAll 권한을 추가합니다." },
-                { id: "B", text: "패턴 기반 리소스 규칙을 포함하는 OpenSearch 서버리스 데이터 액세스 정책을 생성합니다." },
-                { id: "C", text: "OpenSearch Serverless용 VPC 엔드포인트 정책을 구성합니다. Lambda 함수에 엔드포인트를 추가합니다. VPC 구 성." },
-                { id: "D", text: "AWS Secrets Manager를 구성하여 OpenSearch 서버리스 자격 증명을 저장하도록 합니다. Lambda 함수가 자격 증 명을 검색할 수 있도록 액세스 권한을 부여합니다." },
-                { id: "E", text: "OpenSearch Serverless 도메인에 대해 IAM 인증을 활성화합니다. Lambda 함수 실행 역할에 es:ESHttp* 권한을 추 가합니다." }
-            ],
-            answer: ["A", "B"],
-            explanation: "[키워드] 지식 기반(KB) / 에이전트 / 이벤트 기반 자동화\n\n[정답 A+B] Lambda + OpenSearch -> 설명 된 오류는 애플리케이션 오케스트레이션 및 데이터 액세스 수준 모두에서 권한 이 누락되었음을 나타냅니다. Lambda 함수가 Bedrock Agent를 호출하고 OpenSearch에 액세스할 수 있는 권한(A)과, OpenSearch 측에서 이를 허용하는 정책(B)이 필요합니다."
-        },
+			"id": 94,
+			"question": "한 금융 서비스 회사가 투자 자문가들이 투자 데이터를 빠르게 검색할 수 있도록 돕는 AI 기반 검색 어시스턴트 애플리케이션을 개발하고 있습니다. 애플리케이션은 AWS Lambda 함수로 실행됩니다. 회사는 Amazon OpenSearch Serverless를 데이터 소스로 사용하는 Amazon Bedrock 지식 기반(Knowledge Base)을 통해 애플리케이션을 개발하고 있습니다. 애플리케이션 에이전트는 특정 패턴과 일치하는 컬렉션(collections) 및 인덱스(indexes)에 액세스 권한을 자동으로 할당하여 대규모로 컬렉션을 관리해야 합니다. 회사는 Amazon Bedrock 도구를 사용하여 지식 기반을 테스트합니다. 지식 기반 동기화(sync) 프로세스는 성공적으로 완료되지만, 테스트 결과 BedrockAgentRuntime API에서 '400 Bad Authorization' 오류가 발생하고 OpenSearch Serverless에 액세스하려 할 때 '403 Forbidden' 오류가 발생합니다. 회사는 권한 문제를 해결해야 합니다. 이러한 요구 사항을 충족하는 솔루션 조합은 무엇입니까? (2개 선택)",
+			"options": [
+				{ "id": "A", "text": "bedrock:InvokeAgent 권한을 포함하도록 Lambda 함수 실행 역할을 업데이트합니다. Lambda 실행 역할에 aoss:APIAccessAll 권한을 추가합니다." },
+				{ "id": "B", "text": "패턴 기반 리소스 규칙(pattern-based resource rules)을 포함하는 OpenSearch Serverless 데이터 액세스 정책(data access policy)을 생성합니다." },
+				{ "id": "C", "text": "OpenSearch Serverless용 VPC 엔드포인트 정책을 구성하고, Lambda 함수의 VPC 구성에 해당 엔드포인트를 추가합니다." },
+				{ "id": "D", "text": "OpenSearch Serverless 자격 증명을 저장하도록 AWS Secrets Manager를 구성하고, Lambda 함수에 자격 증명을 검색할 수 있는 액세스 권한을 부여합니다." },
+				{ "id": "E", "text": "OpenSearch Serverless 도메인에 대해 IAM 인증을 활성화하고, Lambda 함수 실행 역할에 es:ESHttp* 권한을 추가합니다." }
+			],
+			"answer": ["A", "B"],
+			"explanation": "<b>[키워드]</b> BedrockAgentRuntime 400 Bad Authorization (`bedrock:InvokeAgent`)/OpenSearch Serverless 403 Forbidden (`aoss:APIAccessAll` & Data Access Policy)/Pattern-based resource rules<br><br><b>[정답 A, B]</b><br>Bedrock 에이전트 호출 권한 오류(`400 Bad Authorization`)와 OpenSearch Serverless 데이터 액세스 권한 오류(`403 Forbidden`)를 해결하고, 패턴 기반 컬렉션·인덱스 권한 관리를 구현하는 정확한 조합입니다:<br>1. <b>Lambda 실행 역할 권한 보완 (A):</b> 에이전트 런타임 호출을 위한 <b>`bedrock:InvokeAgent`</b> 권한과 OpenSearch Serverless API 작업을 위한 <b>`aoss:APIAccessAll`</b> 권한을 Lambda 실행 역할에 부여하여 인증/권한 오류를 해소합니다.<br>2. <b>패턴 기반 데이터 액세스 정책 (B):</b> OpenSearch Serverless의 **데이터 액세스 정책(Data Access Policy)**에서 와일드카드 패턴 기반 리소스 규칙(`collection/...`, `index/...`)을 사용하면 특정 패턴에 일치하는 컬렉션과 인덱스에 대해 대규모로 일관된 권한을 부여하고 `403 Forbidden` 오류를 해결할 수 있습니다.<br><br><b>[오답 분석]</b><br>C: 네트워크 경로/VPC 엔드포인트 정책만으로는 OpenSearch Serverless의 데이터 평면 접근 권한(`403 Forbidden`)과 `BedrockAgentRuntime`의 IAM 호출 권한(`400 Bad Authorization`) 문제를 직접 해결하지 못합니다.<br>D: OpenSearch Serverless는 IAM 기반 인증·권한 모델 및 데이터 액세스 정책을 사용하므로, Secrets Manager에 정적 자격 증명을 저장해 접근하는 방식은 적합하지 않습니다.<br>E: `es:ESHttp*` 액션 및 도메인 인증 표현은 프로비저닝된 관리형 OpenSearch 도메인용이며, OpenSearch Serverless(`aoss`)의 권한 체계와 맞지 않습니다."
+		},
         {
-            id: 95,
-            question: "한 금융 서비스 회사가 아마존 베드락을 사용하여 사기 탐지 시스템을 구축하고 있습니다. 이 시스템은 미국과 유럽에서 실행되는 여러 주식 거래 애플리케이션의 활동을 모니터링합니다. 시스템은 초당 1,000건의 거래를 처리해야 하며, 응답 시간은 500ms 미 만이어야 합니다. 또한 연결 끊김 상황에서도 높은 가용성을 유지해야 합니다. 해당 회사는 유럽 고객의 데이터가 유럽에 위치한 AWS 리전에서만 처리되도록 보장해야 합니다. 어떤 솔루션이 이러한 요구 사항을 충족할까요?",
-            options: [
-                { id: "A", text: "AWS Lambda 함수와 Amazon EKS 애플리케이션이 글로벌 추론 프로필을 사용하여 InvokeModel API를 사용하도록 구성합니다. Amazon Route 53 상태 확인을 사용하는 자동 장애 조치 시스템을 배포합니다. 유럽 전용 추론 프로필을 생성 하고 유럽 애플리케이션에 대해 지역 간 추론을 활성화합니다. Amazon CloudWatch 알람을 사용하여 사용률 지표를 모니 터링합니다." },
-                { id: "B", text: "모든 애플리케이션이 각 리전별로 프로비저닝된 처리량을 사용하여 Anthropic Claude 모델에 대한 InvokeModel API 를 사용하도록 구성합니다. 리전 용량 및 응답 시간에 따라 트래픽을 분산하는 사용자 지정 애플리케이션 로드 밸런서를 설정합니 다. Amazon EventBridge 규칙을 사용하여 연결 중단을 처리하는 리전 장애 조치 메커니즘을 구현합니다." },
-                { id: "C", text: "모든 애플리케이션이 온디맨드 처리량을 사용하는 InvokeModelWithResponse Stream API를 사용하도록 구성합니다. 회사가 운영하는 각 지역에 리전 엔드포인트가 있는 Amazon API Gateway REST API를 배포하여 가장 가까운 Amazon Bedrock 엔드포인트로 요청을 라우팅합니다. 미국과 유럽에서 실행되는 애플리케이션에 대해 별도의 IAM 역할을 생성하고, 해당 IAM 역할에 리전별 권한을 부여합니다." },
-                { id: "D", text: "미국에서 실행되는 애플리케이션이 InvokeModel API를 사용하여 프로비저닝된 처리량을 활용하도록 구성합니다. 유럽 애 플리케이션은 데이터 주권을 보장 하기 위해 유럽 전용 지리적 추론 프로필을 사용하도록 구성합니다. 사용률 지표를 기반으로 프로비저닝된 용량에 대한 자동 확장을 구성합니다. Amazon EventBridge 및 AWS Lambda 함수를 사용하여 리전 간 장애 조치 메커니즘을 구현합니다." }
-            ],
-            answer: "D",
-            explanation: "[키워드] 1,000건 / 500ms / 저지연 / 처리량/동시성 / 고가용성/복원력 / 데이터 상주\n\n[정답 D] InvokeModel + Amazon EventBridge + AWS Lambda -> 프로비저닝 처리량, 지역 추론 프로필, 자동 확장 및 EventBridge/Lambda를 통한 장애 조치는 가용성과 데이터 상주 요구사항에 대해 AWS와 가장 완벽하게 부합하는 솔루션입니다.\n\n[오답] A: 글로벌 추론 프로필을 포함하고 있으므로 데이터 상주 요구에 위배되어 최선의 답변이 아닙니다. / B: 지역별로 할당된 처리량을 사용하지만, Bedrock 라우팅에 맞춤형 애플리케이션 로드 밸런서를 사용하는 것은 비표준적입니다. / C: 응답 스트리밍을 사용하여 텍스트 생성 시 체감 응답 지연 시간을 개선하지만 장애 조치 메커니즘이 부족합니다."
-        },
+			"id": 95,
+			"question": "한 금융 서비스 회사가 Amazon Bedrock을 사용하여 사기 탐지 시스템을 구축하고 있습니다. 이 시스템은 미국과 유럽에서 실행되는 여러 주식 거래 애플리케이션의 활동을 모니터링합니다. 시스템은 500ms 미만의 응답 시간으로 초당 1,000건의 트랜잭션을 처리해야 하며, 연결 중단(connectivity disruptions) 중에도 높은 가용성을 유지해야 합니다. 회사는 유럽 고객의 데이터가 유럽에 기반을 둔 AWS 리전에서만 처리되도록 보장해야 합니다. 이러한 요구 사항을 충족하는 솔루션은 무엇입니까?",
+			"options": [
+				{ "id": "A", "text": "글로벌 추론 프로필(global inference profile)과 함께 InvokeModel API를 사용하도록 AWS Lambda 함수 및 Amazon EKS 애플리케이션을 구성합니다. Amazon Route 53 상태 확인(health checks)을 사용하는 자동화된 장애 조치(failover) 시스템을 배포합니다. 전용 유럽 추론 프로필을 생성하고 유럽 애플리케이션에 대해 지리적 교차 리전 추론(geographic cross-Region inference)을 활성화합니다. 활용률 지표를 모니터링하기 위해 Amazon CloudWatch 경보를 사용합니다." },
+				{ "id": "B", "text": "각 리전별로 Anthropic Claude 모델에 대한 프로비저닝된 처리량(provisioned throughput)과 함께 InvokeModel API를 사용하도록 모든 애플리케이션을 구성합니다. 리전별 용량 및 응답 시간을 기반으로 트래픽을 분산하도록 사용자 지정 Application Load Balancer를 설정합니다. 연결 중단을 처리하기 위해 Amazon EventBridge 규칙을 사용하는 리전 장애 조치 메커니즘을 구현합니다." },
+				{ "id": "C", "text": "온디맨드 처리량과 함께 InvokeModelWithResponseStream API를 사용하도록 모든 애플리케이션을 구성합니다. 회사가 운영하는 각 위치에 리전 엔드포인트가 있는 Amazon API Gateway REST API를 배포하여 요청을 가장 가까운 Amazon Bedrock 엔드포인트로 라우팅합니다. 미국과 유럽에서 실행되는 애플리케이션에 대해 별도의 IAM 역할을 생성하고, IAM 역할에 리전별 권한을 부여합니다." },
+				{ "id": "D", "text": "InvokeModel API와 함께 프로비저닝된 처리량을 사용하도록 미국에서 실행되는 애플리케이션을 구성합니다. 유럽 애플리케이션에는 데이터 주권(data sovereignty)을 보장하기 위해 유럽 전용 지리적 추론 프로필을 사용하도록 구성합니다. 활용률 지표에 따라 프로비저닝된 용량의 자동 크기 조정을 구성합니다. 교차 리전 장애 조치 메커니즘을 구현하기 위해 Amazon EventBridge 및 AWS Lambda 함수를 사용합니다." }
+			],
+			"answer": "D",
+			"explanation": "<b>[키워드]</b> Geographic cross-Region inference (EU data sovereignty)/Provisioned throughput (1,000 TPS & <500ms latency)/EventBridge & Lambda failover<br><br><b>[정답 D]</b><br>유럽 데이터 주권(EU 내 리전 처리)을 준수하면서 고처리량(1,000 TPS), 저지연(<500ms), 장애 조치 가용성을 충족하는 가장 부합하는 선택지입니다:<br>1. <b>유럽 전용 지리적 추론 프로필:</b> 유럽 애플리케이션에 유럽 지리적 경계 내에서만 추론이 이루어지도록 지리적 추론 프로필을 적용하여 유럽 고객 데이터의 EU 역외 처리를 방지합니다.<br>2. <b>처리량 확보 및 장애 조치:</b> 미국 워크로드에는 프로비저닝된 처리량을 적용해 일관된 처리 성능을 뒷받침하고, EventBridge와 Lambda를 활용해 장애 조치 자동화 흐름을 구성합니다.<br><br><b>[오답 분석]</b><br>A: 글로벌 추론 프로필(global inference profile)을 포함하고 있어 전 세계 지원 상용 리전으로 라우팅될 수 있으므로, '유럽 고객 데이터는 유럽 리전에서만 처리'라는 데이터 주권 요구 사항과 충돌합니다. 지문에 언급되지 않은 EKS도 포함되어 있습니다.<br>B: 리전별 프로비저닝된 처리량과 커스텀 ALB·EventBridge 조합은 관리 부담이 크며, 유럽 데이터 주권을 명확히 보장하는 지리적 추론 프로필을 활용하지 않습니다.<br>C: 스트리밍 API(<code>InvokeModelWithResponseStream</code>)와 온디맨드 조합만으로는 초당 1,000건 처리량과 500ms 미만 응답 시간, 유럽 내 전용 처리 요건을 안정적으로 보장하기 어렵습니다."
+		},
         {
             id: 96,
             question: "Example Corp는 수백만 개의 기업에 맞춤형 비디오 제작 서비스를 제공합니다. 고객들이 사용합니다. 고객은 자사의 독자적인 생성형 AI(GenAl) 모델에 프롬프트를 제출하여 마케팅 영상을 생성합니다. Example Corp는 출력물의 관련성과 개인화를 개 선하기 위해 제품 선호도, 고객 속성, 거래 이력 등 고객별 맥락을 활용하여 프롬프트를 강화하고자 합니다. 고객은 엄격한 데이터 거버넌스 요구 사항을 가지고 있습니다. 고객은 자신의 데이터에 대한 완전한 소유권과 제어권을 유지해야 합니다. 실시간 접근은 필요하지 않지만, 고객 경험을 지원하기 위해 의미론적 정확도는 높아야 하고 검색 지연 시간은 짧아야 합니다. 사건들. Example Corp는 통합 패턴에서 아키텍처 복잡성을 최소화하고자 합니다. Example Corp는 꼭 필요한 경우가 아니라면 각 고객 환경에 서비스를 배포하고 관리하고 싶어하지 않습니다. 어떤 솔루션이 이러한 요구 사항을 충족할까요?",
