@@ -1067,7 +1067,7 @@
 				{ "id": "D", "text": "API Gateway 뒤의 Amazon ECS에 컨테이너로 추론 로직을 배포합니다. 메모리와 ID 데이터를 저장하기 위해 Amazon Aurora를 사용합니다." },
 				{ "id": "E", "text": "Amazon Kendra와 Amazon Bedrock을 사용하여 사용자 지정 RAG 파이프라인을 구축합니다. 도구 호출을 오케스트레이션하기 위해 AWS Lambda를 사용합니다. 에이전트 상태는 Amazon S3에 저장합니다." }
 			],
-			"answer": "A, B",
+			"answer": ["A", "B"],
 			"explanation": "<b>[키워드]</b> Amazon Bedrock AgentCore (Memory, Identity, Observability)/API Gateway (synchronous) & EventBridge (event-driven)/No custom orchestration code/MOST scalable<br><br><b>[정답 A, B]</b><br>1. <b>정답 A (에이전트 코어 인프라 및 보안):</b> **Amazon Bedrock AgentCore**는 프로덕션 규모의 에이전트를 위한 완전 관리형 플랫폼으로, 상호 작용 간 **메모리 유지 및 상태 공유(AgentCore Memory)**, **세션 기반 권한 및 액세스 제어(AgentCore Identity)**, 그리고 이벤트 처리·관찰 가능성(Observability)을 기본 제공하여 별도 인프라 관리 없이 높은 확장성을 보장합니다.<br>2. <b>정답 B (동기/이벤트 기반 도구 통합):</b> **Amazon API Gateway**(동기식 호출)와 **Amazon EventBridge**(이벤트 기반 호출)를 통해 기존 Lambda 함수와 REST API를 에이전트 작업으로 등록하면, **사용자 지정 오케스트레이션 코드 없이** AgentCore가 도구를 안전하고 탄력적으로 호출할 수 있습니다.<br><br><b>[오답 분석]</b><br>C: Step Functions, SQS, DynamoDB를 조합해 오케스트레이션과 상태 저장을 별도 구성하면 아키텍처 복잡도와 유지 관리 오버헤드가 커지며, 세션 기반 ID 및 액세스 제어 요건도 직접 구현해야 합니다.<br>D: Amazon ECS 컨테이너와 Aurora 데이터베이스를 직접 구축·운영하여 추론, 메모리, ID 데이터를 관리하는 방식은 서버리스 관리형 서비스인 AgentCore 대비 확장성과 운영 효율성이 크게 떨어집니다.<br>E: Amazon Kendra 기반 커스텀 RAG와 Lambda 오케스트레이션, S3 상태 저장은 저지연 상태 공유 및 세션 기반 권한 제어에 적합하지 않으며 확장성도 낮습니다."
 		},
         {
