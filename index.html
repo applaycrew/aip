@@ -962,7 +962,7 @@
 			"explanation": "<b>[키워드]</b> Amazon MemoryDB/Flat algorithm (exact k-NN, 100% recall)/Small dataset & low index count/Maximize accuracy & high performance<br><br><b>[정답 A]</b><br>1. <b>정확도 극대화 (Flat 알고리즘):</b> **Flat 알고리즘**은 근사치(ANN)가 아닌 전체 벡터를 전수 비교하는 정확한 k-NN(exact k-NN) 검색을 수행하므로 **100% 재현율(최대 정확도)**을 보장합니다. 특히 데이터셋 규모가 작고 인덱스 수가 적을 때는 연산 부담이 크지 않아 AWS에서도 Flat 알고리즘을 권장합니다.<br>2. <b>고성능 유지 (Amazon MemoryDB):</b> 인메모리 데이터베이스인 **Amazon MemoryDB**는 밀리초 미만의 읽기 지연 시간과 높은 처리량을 제공하므로, Flat 알고리즘을 사용하더라도 매우 높은 검색 성능을 유지할 수 있습니다.<br>3. <b>탄력적 확장:</b> 성능 지표 기반의 **수평 확장(horizontal scaling)**을 통해 읽기 복제본이나 샤드를 추가하여 트래픽 증가에 안정적으로 대응할 수 있습니다.<br><br><b>[오답 분석]</b><br>B: HNSW는 대규모 데이터셋에서 빠른 검색 속도를 내기 위한 근사 최근접 이웃(ANN) 알고리즘으로, 소규모 데이터셋에서 정확도를 극대화(100% 재현율)하는 데는 Flat 알고리즘보다 불리합니다.<br>C: Aurora PostgreSQL의 IVFFlat 역시 근사(ANN) 검색 알고리즘이며, 디스크 기반 RDBMS 구조상 인메모리 DB인 MemoryDB보다 초저지연 고성능 벡터 검색에서 불리합니다.<br>D: DocumentDB의 IVFFlat에서 프로브(probe) 값을 높이면 정확도는 올라가지만 검색 지연 시간이 늘어나 성능이 저하되며, 여전히 근사 검색이므로 소규모 데이터셋에서 정확도와 성능을 동시에 극대화하는 MemoryDB + Flat 조합보다 적합하지 않습니다."
 		},
         {
-			"id": 95,
+			"id": 45,
 			"question": "한 전자상거래 회사가 고객에게 제품을 추천하기 위해 Amazon Bedrock과 Anthropic Claude를 사용하는 생성형 AI 애플리케이션을 개발하고 있습니다. 고객들은 추천된 일부 제품이 웹사이트에서 판매되지 않거나 고객과 관련이 없다고 보고했습니다. 또한 고객들은 솔루션이 일부 추천을 생성하는 데 오랜 시간이 걸린다고 보고했습니다. 회사가 문제를 조사한 결과, 고객과 제품 추천 솔루션 간의 대부분의 상호 작용은 고유(unique)하다는 사실을 발견했습니다. 회사는 솔루션이 회사의 제품 카탈로그에 없는 제품을 추천한다는 것을 확인했습니다. 회사는 이러한 문제를 해결해야 합니다. 이러한 요구 사항을 충족하는 솔루션은 무엇입니까?",
 			"options": [
 				{ "id": "A", "text": "Amazon Bedrock 가드레일(Guardrails) 내에서 접지(grounding) 수준을 높입니다. 자동화된 추론 검사(Automated Reasoning checks)를 활성화합니다. 프로비저닝된 처리량(provisioned throughput)을 설정합니다." },
